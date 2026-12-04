@@ -2,6 +2,8 @@
 
 A lightweight, zero-dependency, self-hosted IP Address Management (IPAM) dashboard built with vanilla HTML/CSS/JS and a standard-library Python backend. Designed for homelabs running multiple VLANs, Proxmox LXCs/VMs, and NAS storage.
 
+![Homelab Network & IPAM Console](homelab-ipam-screen.jpg)
+
 ## Features
 
 - **Visual `/24` Subnet Map:** Interactive 254-host grid per VLAN color-coded by role (`Gateway`, `Host / Infra`, `LXC / Service`, `Reserved`, and `Free`).
