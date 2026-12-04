@@ -1,0 +1,22 @@
+# Copy to /etc/systemd/system/ipam.service and customize User/paths if needed:
+#   sudo cp ipam.service.example /etc/systemd/system/ipam.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now ipam.service
+
+[Unit]
+Description=Homelab Network & IPAM Console
+After=network-online.target remote-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Optional: set User=youruser if not running as root (must have write access to BACKUP_FILE)
+WorkingDirectory=/var/www/ipam
+Environment="IPAM_BACKUP_FILE=/mnt/Backup/server_apps/ipam-data.json"
+Environment="IPAM_PORT=5010"
+ExecStart=/usr/bin/python3 -u /var/www/ipam/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

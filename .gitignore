@@ -1,0 +1,4 @@
+data.js
+*.json
+*.bak
+__pycache__/

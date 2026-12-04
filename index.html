@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homelab Network & IPAM Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header-row">
+    <div>
+      <h1>Homelab Network & IPAM Console</h1>
+      <div class="subtitle">Multi-VLAN Static Allocation, Visual Subnet Map & Quick CLI Diagnostics</div>
+    </div>
+    <span id="saveStatus" class="status-badge">✓ Saved to browser</span>
+  </div>
+
+  <!-- VLAN Selector & Visual Grid -->
+  <div class="panel">
+    <div class="vlan-tabs" id="vlanTabs"></div>
+    <div class="stats-bar">
+      <div id="subnetSummary" class="mono summary-text"></div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot dot-gw"></span>Gateway</span>
+		<span class="legend-item"><span class="dot dot-dhcp"></span>DHCP Pool</span>
+        <span class="legend-item"><span class="dot dot-static"></span>Host / Infra</span>
+        <span class="legend-item"><span class="dot dot-lxc"></span>LXC / Service</span>
+        <span class="legend-item"><span class="dot dot-res"></span>Reserved</span>
+        <span class="legend-item"><span class="dot dot-free"></span>Free (Click to add)</span>
+      </div>
+    </div>
+    <div class="subnet-grid" id="subnetGrid"></div>
+  </div>
+
+  <!-- Add / Filter Bar -->
+  <div class="panel">
+    <div class="controls mb-12">
+      <div class="input-group">
+        <input type="text" id="newIp" placeholder="IP (e.g. 192.168.80.50)" size="17">
+        <input type="text" id="newHost" placeholder="Hostname / Service" size="20">
+        <select id="newType">
+          <option value="LXC / Service">LXC / Service</option>
+          <option value="Host / Infra">Host / Infra</option>
+          <option value="Gateway">Gateway</option>
+          <option value="Reserved">Reserved</option>
+        </select>
+        <input type="text" id="newNotes" placeholder="Notes / Role (optional)" size="28">
+        <button class="primary" onclick="addEntry()">+ Add IP</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="input-group">
+        <input type="text" id="searchBox" placeholder="Filter current VLAN by IP, host, or note..." oninput="renderTable()" size="34">
+        <button onclick="copyScanCmd()">Copy nmap Subnet Scan</button>
+      </div>
+      <div class="input-group">
+        <button onclick="exportJson()">Export JSON</button>
+        <button onclick="importJson()">Import JSON</button>
+        <button class="danger" onclick="resetDefaults()">Reset Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IP Table -->
+  <div class="panel table-panel">
+    <table>
+      <thead>
+        <tr>
+          <th>IP Address</th>
+          <th>Hostname / Service</th>
+          <th>Type</th>
+          <th>Notes / Role</th>
+          <th>Quick Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ipTableBody"></tbody>
+    </table>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
